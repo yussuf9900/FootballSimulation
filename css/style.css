@@ -1320,12 +1320,28 @@ body.hover-blue .cyber-cursor-glow { border-color: var(--color-france); backgrou
   padding: 1.2rem 2.5rem;
 }
 
+/* Teams container helper: ensure equal spacing and France at extreme right without using margin-left:auto */
+.teams {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* places home at left and away at right */
+  width: 100%;
+}
+
+/* Make sure team blocks expand to fill their grid column and stay aligned */
 .scoreboard-team {
+  width: 100%;
   display: flex;
   align-items: center;
   gap: 1.5rem;
   position: relative;
+  justify-content: flex-start;
+  flex: 1 1 auto;
 }
+
+/* Force specific alignment per side */
+.home-team-block { justify-content: flex-start; }
+.away-team-block { justify-content: flex-end; }
 
 .sim-crest {
   width: 50px;
@@ -1462,17 +1478,33 @@ body.hover-blue .cyber-cursor-glow { border-color: var(--color-france); backgrou
   margin-top: 1.2rem;
   border: 1px solid rgba(255, 255, 255, 0.04);
   overflow: hidden;
-  min-height: 380px;
+  width: 100%;
+  max-width: 100%;
+  /* let the canvas drive height via aspect-ratio */
 }
 
 #match-canvas {
-  position: absolute;
+  position: relative;
   top: 0;
   left: 0;
   width: 100%;
-  height: 100%;
+  height: auto;
   display: block;
   z-index: 1;
+  aspect-ratio: 2 / 1; /* enforce 2:1 ratio */
+}
+
+/* Main containers fluid rule */
+.section-container,
+.footer-inner,
+.hero-layout,
+.deck-grid,
+.simulation-dashboard,
+.results-grid,
+.about-timeline {
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* Floating HUD Replay Button styles */
@@ -2719,8 +2751,14 @@ body.hover-blue .cyber-cursor-glow { border-color: var(--color-france); backgrou
     padding: 0 1rem;
   }
   
+  /* Keep nav links accessible on tablet: horizontal scroll */
   .nav-links {
-    display: none; 
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    align-items: center;
+    height: 100%;
   }
   
   .nav-actions .cta-mini-btn {
@@ -2783,4 +2821,31 @@ body.hover-blue .cyber-cursor-glow { border-color: var(--color-france); backgrou
     top: 5rem;
     height: calc(100vh - 10rem);
   }
+}
+
+@media (max-width: 480px) {
+  /* Small devices: column layout for teams and fluid canvas */
+  .scoreboard-bar {
+    grid-template-columns: 1fr;
+    padding: 0.6rem 0.8rem;
+    gap: 0.6rem;
+  }
+
+  .scoreboard-team {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.5rem;
+  }
+
+  .sim-chrono { font-size: 1.4rem; }
+  .sim-score-box { font-size: 2rem; padding: 0.5rem 0.9rem; }
+
+  /* Buttons and nav scaled for small screens */
+  .nav-item { padding: 0.35rem 0.5rem; font-size: 0.7rem; }
+  .btn-primary, .btn-secondary { padding: 0.7rem 1rem; font-size: 0.9rem; }
+
+  /* Ensure canvas fits narrower screens and keeps ratio */
+  .canvas-radar-container { min-height: auto; }
+  #match-canvas { aspect-ratio: 2 / 1; width: 100%; height: auto; }
 }

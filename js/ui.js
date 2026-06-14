@@ -8,6 +8,51 @@ import { scenarios } from "./scenarios.js";
 // Global Chart Instance for results screen
 let resultsChart = null;
 
+// Responsive canvas helpers
+function debounce(fn, wait = 100) {
+  let t;
+  return (...args) => {
+    clearTimeout(t);
+    t = setTimeout(() => fn(...args), wait);
+  };
+}
+
+function resizeMatchCanvas() {
+  const canvasEl = document.getElementById('match-canvas');
+  const container = document.querySelector('.canvas-radar-container');
+  if (!canvasEl || !container) return;
+
+  const width = Math.max(200, Math.min(container.clientWidth, window.innerWidth));
+  const height = Math.round(width / 2); // 2:1 ratio
+
+  // Set CSS size so element scales responsively
+  canvasEl.style.width = `${width}px`;
+  canvasEl.style.height = `${height}px`;
+
+  // Reinitialize internal buffer to match new display size
+  try {
+    if (typeof initCanvasVisualizer === 'function') {
+      if (typeof canvasAnimId !== 'undefined' && canvasAnimId) cancelAnimationFrame(canvasAnimId);
+      initCanvasVisualizer();
+    }
+  } catch (e) {
+    // ignore
+    console.warn('[resizeMatchCanvas] resize error', e);
+  }
+}
+
+function setupCanvasResizeHandlers() {
+  // On load and on resize keep canvas proportional
+  window.addEventListener('load', () => resizeMatchCanvas());
+  window.addEventListener('resize', debounce(() => resizeMatchCanvas(), 120));
+  // Observe container size changes
+  const container = document.querySelector('.canvas-radar-container');
+  if (container && window.ResizeObserver) {
+    const ro = new ResizeObserver(debounce(() => resizeMatchCanvas(), 120));
+    ro.observe(container);
+  }
+}
+
 // Replay System Variables
 let isReplayPromptActive = false;
 let replayPromptTimeout = null;
@@ -40,6 +85,8 @@ window.addEventListener("DOMContentLoaded", () => {
   initializeGoalModalStyles();
   
   lucide.createIcons();
+  // Setup responsive canvas handlers
+  setupCanvasResizeHandlers();
 });
 
 function initializeLoader() {
