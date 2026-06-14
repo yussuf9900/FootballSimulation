@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CLASH OF TITANS – Sénégal vs France – Simulation Holographique</title>
+  
+  <meta name="description" content="Découvrez le choc des titans Sénégal vs France à travers un simulateur de football ultra-premium doté d'interfaces holographiques et d'une esthétique anti-gravité VisionOS.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Geist+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="loading-state">
+
+  <div id="loader" class="loader-container">
+    <div class="loader-backdrop"></div>
+    <div class="loader-content">
+      <div class="loader-logo">
+        <span class="logo-green">SÉNÉGAL</span>
+        <span class="logo-vs">VS</span>
+        <span class="logo-blue">FRANCE</span>
+      </div>
+      <div class="loader-bar-wrapper">
+        <div class="loader-bar" id="loader-progress"></div>
+      </div>
+      <div class="loader-status" id="loader-text">INITIALISATION DU MOTEUR HOLOGRAPHIQUE...</div>
+    </div>
+  </div>
+
+  <div class="cyber-cursor" id="custom-cursor"></div>
+  <div class="cyber-cursor-glow" id="custom-cursor-glow"></div>
+
+  <div class="media-universe">
+    <div class="overlay-fog"></div>
+    <div class="overlay-noise"></div>
+    <div class="neon-glow-orb orb-green"></div>
+    <div class="neon-glow-orb orb-blue"></div>
+    <div class="neon-glow-orb orb-gold"></div>
+    
+    <video autoplay muted loop playsinline id="universe-video" class="universe-media-layer">
+      <source src="./assets/stadium.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <nav class="glass-navbar">
+    <div class="nav-branding" data-nav="home">
+      <span class="brand-titan">TITANS</span>
+      <span class="brand-sub">SIMULATEUR</span>
+    </div>
+    
+    <div class="nav-links">
+      <button class="nav-item active" data-target="home" aria-label="Accueil">ACCUEIL</button>
+      <button class="nav-item" data-target="setup" aria-label="Configurer la simulation">SIMULER</button>
+      <button class="nav-item" data-target="results" id="nav-btn-results" aria-label="Résultats du match" style="display:none;">RÉSULTATS</button>
+      <button class="nav-item" data-target="about" aria-label="À propos de l'intelligence artificielle">MOTEUR IA</button>
+    </div>
+    
+    <div class="nav-actions">
+      <button class="audio-toggle-btn" id="sound-btn" aria-label="Activer ou désactiver le son">
+        <i data-lucide="volume-2" id="sound-icon"></i>
+      </button>
+      <button class="cta-mini-btn btn-magnetic" data-target="setup">LANCER SHIELD</button>
+    </div>
+  </nav>
+
+  <main class="app-viewport">
+
+    <section id="sec-home" class="spa-section active">
+      <div class="section-container hero-layout">
+        <div class="hero-text-deck">
+          <div class="floating-badge">
+            <span class="badge-dot animate-pulse"></span>
+            CHOC DES TITANS • COUPE DU MONDE HOLOGRAPHIQUE
+          </div>
+          
+          <h1 class="hero-headline">
+            Clash of <span class="text-glow-gold">Titans</span>
+          </h1>
+          <h2 class="hero-subtitle">Simulation Sénégal vs France</h2>
+          <p class="hero-description">
+            Vivez le match mythique en direct. Paramétrez les facteurs environnementaux, modifiez les schémas tactiques en temps réel et relevez des défis légendaires.
+          </p>
+          
+          <div class="hero-cta-deck">
+            <button class="btn-primary btn-magnetic" data-target="setup">
+              <span>COMMENCER LE MATCH</span>
+              <i data-lucide="play-circle"></i>
+            </button>
+            <button class="btn-secondary btn-magnetic" id="btn-home-scenarios">
+              <i data-lucide="trophy" class="text-gold-color"></i>
+              <span>DÉFIS TACTIQUES (SCÉNARIOS)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-visual-card">
+          <div class="holo-glass-card anti-grav-float">
+            <div class="card-glow-borders"></div>
+            <div class="match-shield-fusion">
+              <div class="shield-side side-senegal">
+                <img src="https://flagcdn.com/w320/sn.png" alt="Drapeau Sénégal" class="flag-img shadow-neon-green">
+                <span class="shield-tag green-tag">LIONS DE LA TERANGA</span>
+              </div>
+              <div class="shield-vs">VS</div>
+              <div class="shield-side side-france">
+                <img src="https://flagcdn.com/w320/fr.png" alt="Drapeau France" class="flag-img shadow-neon-blue">
+                <span class="shield-tag blue-tag">LES BLEUS</span>
+              </div>
+            </div>
+            <div class="card-holo-scanline"></div>
+            <div class="holo-status-indicator">
+              <span class="pulse-indicator"></span>
+              SATELLITE SYNC: REÇU (98.4%)
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-setup" class="spa-section">
+      <div class="section-container setup-layout">
+        <h2 class="section-title">Centre de Contrôle Tactique</h2>
+        <p class="section-lead">Ajustez les variables tactiques et environnementales de la rencontre.</p>
+        
+        <div class="deck-grid">
+          <div class="setup-form-panel glass-card">
+            <div class="panel-header">
+              <i data-lucide="sliders"></i>
+              <h3>PARAMÈTRES DU MATCH</h3>
+            </div>
+            
+            <div class="form-group" id="setup-difficulty-group">
+              <label class="form-label">DIFICULTÉ DE L'INTELLIGENCE ARTIFIELLE</label>
+              <div class="difficulty-selectors">
+                <button class="difficulty-btn" data-difficulty="amateur">AMATEUR</button>
+                <button class="difficulty-btn active" data-difficulty="professional">PROFESSIONNEL</button>
+                <button class="difficulty-btn" data-difficulty="legendary">LÉGENDAIRE</button>
+              </div>
+            </div>
+            
+            <!-- Match Duration Slider -->
+            <div class="form-group">
+              <div class="label-with-value">
+                <label class="form-label">DURÉE DU MATCH (SIMULÉE)</label>
+                <span class="slider-badge" id="val-duration">5 Minutes</span>
+              </div>
+              <input type="range" id="input-duration" class="cyber-slider" min="1" max="15" value="5" step="1">
+            </div>
+
+            <div class="form-group" id="setup-weather-group">
+              <label class="form-label">ATMOSPHÈRE & CLIMATOLOGIE</label>
+              <div class="weather-grid">
+                <button class="weather-card active" data-weather="clear">
+                  <i data-lucide="sun"></i>
+                  <span>Tempéré / Sec</span>
+                </button>
+                <button class="weather-card" data-weather="rainy">
+                  <i data-lucide="cloud-rain"></i>
+                  <span>Pluie / Glissant</span>
+                </button>
+                <button class="weather-card" data-weather="neon-storm">
+                  <i data-lucide="zap"></i>
+                  <span>Orage Cybernétique</span>
+                </button>
+                <button class="weather-card" data-weather="altitude">
+                  <i data-lucide="mountain"></i>
+                  <span>Altitude Extrême</span>
+                </button>
+              </div>
+            </div>
+            
+            <!-- Match speed slider -->
+            <div class="form-group">
+              <div class="label-with-value">
+                <label class="form-label">VITESSE D'ÉCOULEMENT DU CHRONO</label>
+                <span class="slider-badge" id="val-speed">2.0x (Rapide)</span>
+              </div>
+              <input type="range" id="input-speed" class="cyber-slider" min="0.5" max="5" value="2" step="0.5">
+            </div>
+
+            <button class="btn-action-start btn-magnetic" id="btn-start-match">
+              <span>LANCER LA SIMULATION DU MATCH</span>
+              <i data-lucide="rocket"></i>
+            </button>
+          </div>
+          
+          <!-- Team Squad Info Panel Right -->
+          <div class="setup-roster-panel glass-card">
+            <div class="panel-header">
+              <i data-lucide="users"></i>
+              <h3>SQUAD & DISPOSITIFS STRATÉGIQUES</h3>
+            </div>
+            
+            <div class="roster-tabs">
+              <button class="roster-tab-btn active" data-team="home">🇸🇳 SÉNÉGAL (LIONS)</button>
+              <button class="roster-tab-btn" data-team="away">🇫🇷 FRANCE (BLEUS)</button>
+            </div>
+            
+            <!-- Formations Selection Selector Dropdown -->
+            <div class="formation-selector-row">
+              <label class="form-label">SCHÉMA DE JEU :</label>
+              <div class="formation-dropdown-container">
+                <select id="select-formation" class="glass-select">
+                  <option value="4-3-3">4-3-3 (Attaque Latérale)</option>
+                  <option value="4-4-2">4-4-2 Losange (Contrôle Milieu)</option>
+                  <option value="5-3-2">5-3-2 (Bloc Défensif Central)</option>
+                  <option value="3-4-3">3-4-3 (Pressing Total)</option>
+                </select>
+                <div class="formation-hover-trigger">
+                  <i data-lucide="help-circle" class="help-icon"></i>
+                  <!-- Floating Mini Pitch Hover Tooltip -->
+                  <div class="mini-pitch-tooltip glass-card">
+                    <div class="tooltip-header font-bold text-gold-color" id="tooltip-formation-title">Tactique active</div>
+                    <div class="mini-pitch-grid-visual" id="mini-pitch-tactical-layout">
+                      <!-- Render 11 color dots dynamically in SVG -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="team-tactics-header">
+              <div class="tactic-gauge">
+                <span class="gauge-label">ATTAQUE</span>
+                <div class="gauge-bar"><div class="gauge-fill fill-green" id="tactics-attack" style="width: 81%;"></div></div>
+                <span class="gauge-value" id="tactics-attack-val">81</span>
+              </div>
+              <div class="tactic-gauge">
+                <span class="gauge-label">DÉFENSE</span>
+                <div class="gauge-bar"><div class="gauge-fill fill-green" id="tactics-defense" style="width: 83%;"></div></div>
+                <span class="gauge-value" id="tactics-defense-val">83</span>
+              </div>
+            </div>
+            
+            <div class="squad-list-wrapper" id="squad-display-container">
+              <!-- Rendered Dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LIVE MATCH EXPERIENCE -->
+    <section id="sec-simulation" class="spa-section">
+      <div class="section-container simulation-layout">
+        
+        <!-- Live Scoreboard -->
+        <div class="scoreboard-bar glass-card anti-grav-float">
+          <!-- Team Home (Senegal) -->
+          <div class="scoreboard-team home-team-block">
+            <img src="" alt="Crest Senegal" id="sim-crest-home" class="sim-crest">
+            <div class="team-details">
+              <span class="sim-team-name font-bold">SÉNÉGAL</span>
+              <span class="sim-team-stat text-green-color" id="sim-sub-home">Lions de la Teranga</span>
+              <span class="sim-formation-badge" id="sim-form-home">4-3-3</span>
+            </div>
+            <div class="sim-score-box font-bold" id="sim-score-home">0</div>
+          </div>
+          
+          <!-- Timer Center Chrono -->
+          <div class="scoreboard-timer">
+            <div class="sim-chrono-container">
+              <span class="sim-chrono font-bold" id="sim-chrono-display">00:00</span>
+            </div>
+            <div class="sim-period-badge" id="sim-period-display">1ÈRE MI-TEMPS</div>
+          </div>
+          
+          <!-- Team Away (France) -->
+          <div class="scoreboard-team away-team-block">
+            <div class="sim-score-box font-bold" id="sim-score-away">0</div>
+            <div class="team-details text-right">
+              <span class="sim-team-name font-bold">FRANCE</span>
+              <span class="sim-team-stat text-blue-color" id="sim-sub-away">Les Bleus</span>
+              <span class="sim-formation-badge" id="sim-form-away">4-3-3</span>
+            </div>
+            <img src="" alt="Crest France" id="sim-crest-away" class="sim-crest">
+          </div>
+        </div>
+        
+        <div class="simulation-dashboard">
+          <!-- Column Left: Interactive Canvas Visualization -->
+          <div class="visualizer-box glass-card">
+            <div class="panel-header header-no-border">
+              <i data-lucide="eye"></i>
+              <h3>RADAR HOLOGRAPHIQUE & MOMENTUM</h3>
+              <span class="live-indicator"><span class="live-dot"></span>DIRECT GRAPHICS</span>
+            </div>
+            
+            <!-- Canvas Visualizer container -->
+            <div class="canvas-radar-container">
+              <canvas id="match-canvas"></canvas>
+              
+              <!-- Floating Glass HUD Replay Trigger Overlay -->
+              <div class="replay-overlay-hud" id="replay-hud-container" style="display:none;">
+                <button class="replay-hud-btn btn-magnetic" id="btn-trigger-replay">
+                  <span class="pulse-red-dot"></span>
+                  <i data-lucide="play-circle"></i>
+                  <span>⏵ REVOIR L'ACTION (REPLAY)</span>
+                  <div class="countdown-line" id="replay-hud-countdown"></div>
+                </button>
+              </div>
+            </div>
+            
+            <div class="canvas-legend">
+              <div class="legend-item"><span class="legend-color bg-green"></span><span>Sénégal</span></div>
+              <div class="legend-item"><span class="legend-color bg-blue"></span><span>France</span></div>
+              <div class="legend-item"><span class="legend-color bg-cyan"></span><span>Vague d'attaque</span></div>
+              <div class="legend-item"><span class="legend-color bg-gold"></span><span>Hologramme actif</span></div>
+            </div>
+          </div>
+          
+          <!-- Column Right: Live Stats & Commentary Feed -->
+          <div class="chat-terminal-box">
+            <!-- Mini live stats sliders -->
+            <div class="mini-stats-panel glass-card">
+              <h4 class="mini-panel-title">MÉTROLOGIE DES COMPOSANTS</h4>
+              
+              <!-- Possession -->
+              <div class="mini-stat-gauge">
+                <div class="gauge-labels-top">
+                  <span>POSSESSION</span>
+                  <div>
+                    <span class="text-green-color" id="mini-poss-home">50%</span> / 
+                    <span class="text-blue-color" id="mini-poss-away">50%</span>
+                  </div>
+                </div>
+                <div class="shared-gauge-bar">
+                  <div class="shared-fill-left" id="mini-poss-bar-home" style="width: 50%;"></div>
+                  <div class="shared-fill-right" id="mini-poss-bar-away" style="width: 50%;"></div>
+                </div>
+              </div>
+              
+              <!-- Shots on Target -->
+              <div class="mini-stat-gauge">
+                <div class="gauge-labels-top">
+                  <span>TIRS CADRÉS</span>
+                  <div>
+                    <span class="text-green-color" id="mini-shots-home">0</span> - 
+                    <span class="text-blue-color" id="mini-shots-away">0</span>
+                  </div>
+                </div>
+                <div class="double-gauge-bars">
+                  <div class="individual-gauge"><div class="fill-green" id="mini-shots-bar-home" style="width: 0%;"></div></div>
+                  <div class="individual-gauge"><div class="fill-blue" id="mini-shots-bar-away" style="width: 0%;"></div></div>
+                </div>
+              </div>
+
+              <!-- Intercepts & Fouls -->
+              <div class="mini-stat-double-row">
+                <div class="stat-double-block">
+                  <span class="block-title">CORNERS</span>
+                  <span class="block-nums"><span class="text-green-color" id="mini-corners-home">0</span> | <span class="text-blue-color" id="mini-corners-away">0</span></span>
+                </div>
+                <div class="stat-double-block">
+                  <span class="block-title">FAUTES</span>
+                  <span class="block-nums"><span class="text-green-color" id="mini-fouls-home">0</span> | <span class="text-blue-color" id="mini-fouls-away">0</span></span>
+                </div>
+                <div class="stat-double-block">
+                  <span class="block-title">CARTONS (J/R)</span>
+                  <span class="block-nums">
+                    <span class="text-green-color" id="mini-cards-home">0/0</span> | 
+                    <span class="text-blue-color" id="mini-cards-away">0/0</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Terminal Commentary Feed -->
+            <div class="commentary-terminal glass-card">
+              <div class="terminal-bar">
+                <div class="terminal-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="terminal-title">TERMINAL@COMMENTAIRES_SYSTEME:~</span>
+              </div>
+              
+              <div class="terminal-logs-wrapper" id="terminal-feed-container">
+                <div class="terminal-row line-glow">
+                  <span class="terminal-time">[00:00]</span>
+                  <span class="terminal-msg">INITIALISATION DES SATELLITES... PRÊT POUR LE COUP D'ENVOI.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Bottom Floating Simulation Controls Menu -->
+        <div class="simulation-dashboard-controls glass-card">
+          <div class="controls-status-deck">
+            <span class="control-status-label">STATUT MATCH :</span>
+            <span class="control-status-val text-glow-gold" id="sim-status-text">EN ATTENTE DU KICKOFF</span>
+          </div>
+          
+          <div class="controls-btn-deck">
+            <button class="control-action-btn btn-magnetic" id="sim-btn-play">
+              <i data-lucide="play"></i>
+              <span>REPRENDRE</span>
+            </button>
+            <button class="control-action-btn btn-magnetic active" id="sim-btn-pause">
+              <i data-lucide="pause"></i>
+              <span>PAUSE</span>
+            </button>
+            <button class="control-action-btn btn-magnetic" id="sim-btn-skip">
+              <i data-lucide="skip-forward"></i>
+              <span>ACCÉLÉRER PÉRIODE</span>
+            </button>
+          </div>
+          
+          <div class="controls-weather-deck">
+            <span>ATMOSPHÈRE ACTIVE :</span>
+            <span class="weather-active-badge" id="sim-weather-badge">TEMPERE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RESULTS PAGE -->
+    <section id="sec-results" class="spa-section">
+      <div class="section-container results-layout">
+        <h2 class="section-title text-glow-gold">Bilan Analytique Final</h2>
+        <p class="section-lead">Le choc des titans s'est achevé. Données tactiques consolidées et score officiel validé.</p>
+        
+        <!-- Scoreboard Summary Card -->
+        <div class="final-score-card glass-card anti-grav-float">
+          <div class="final-team team-sen">
+            <img src="https://flagcdn.com/w160/sn.png" alt="Sénégal" class="final-crest border-green">
+            <span class="final-name font-bold">SÉNÉGAL</span>
+            <span class="final-desc">Lions de la Teranga</span>
+          </div>
+          
+          <div class="final-score-digits font-bold">
+            <span id="final-score-home-digits">0</span>
+            <span class="digits-separator">:</span>
+            <span id="final-score-away-digits">0</span>
+          </div>
+          
+          <div class="final-team team-fra text-right">
+            <img src="https://flagcdn.com/w160/fr.png" alt="France" class="final-crest border-blue">
+            <span class="final-name font-bold">FRANCE</span>
+            <span class="final-desc">Les Bleus</span>
+          </div>
+        </div>
+        
+        <div class="results-grid">
+          <!-- Columns Left: Detailed Stats Table and Charts -->
+          <div class="stats-visuals-panel glass-card">
+            <div class="panel-header">
+              <i data-lucide="bar-chart-2"></i>
+              <h3>STATISTIQUES ET GRAPHES HOLOGRAPHIQUES</h3>
+            </div>
+            
+            <div class="charts-row">
+              <div class="chart-wrapper-radial">
+                <!-- Chart JS Canvas -->
+                <canvas id="results-radar-chart"></canvas>
+              </div>
+              
+              <div class="stats-table-wrapper">
+                <div class="table-row-premium">
+                  <span>Sénégal</span>
+                  <span class="table-header-mid">METRIQUE</span>
+                  <span>France</span>
+                </div>
+                <div class="table-row-premium">
+                  <span id="stat-pos-home" class="font-bold text-green-color">50%</span>
+                  <span class="table-label">Possession</span>
+                  <span id="stat-pos-away" class="font-bold text-blue-color">50%</span>
+                </div>
+                <div class="table-row-premium">
+                  <span id="stat-xg-home" class="font-bold text-green-color">0.00</span>
+                  <span class="table-label">Expected Goals (xG)</span>
+                  <span id="stat-xg-away" class="font-bold text-blue-color">0.00</span>
+                </div>
+                <div class="table-row-premium">
+                  <span id="stat-shots-home" class="font-bold">0</span>
+                  <span class="table-label">Tirs (Cadrés)</span>
+                  <span id="stat-shots-away" class="font-bold">0</span>
+                </div>
+                <div class="table-row-premium">
+                  <span id="stat-saves-home" class="font-bold">0</span>
+                  <span class="table-label">Arrêts gardien</span>
+                  <span id="stat-saves-away" class="font-bold">0</span>
+                </div>
+                <div class="table-row-premium">
+                  <span id="stat-corners-home" class="font-bold">0</span>
+                  <span class="table-label">Corners</span>
+                  <span id="stat-corners-away" class="font-bold">0</span>
+                </div>
+                <div class="table-row-premium">
+                  <span id="stat-fouls-home" class="font-bold">0</span>
+                  <span class="table-label">Fautes commises</span>
+                  <span id="stat-fouls-away" class="font-bold">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Column Right: MVP Card and Re-simulate actions -->
+          <div class="results-side-panel">
+            <!-- MVP Card -->
+            <div class="mvp-award-card glass-card">
+              <div class="award-glow"></div>
+              <div class="award-header">
+                <i data-lucide="award" class="text-gold-color"></i>
+                <span>HOMME DU MATCH (MVP)</span>
+              </div>
+              <div class="mvp-profile-block">
+                <img src="" alt="MVP Photo" id="mvp-avatar" class="mvp-avatar shadow-neon-gold">
+                <div class="mvp-text">
+                  <h4 class="mvp-name font-bold text-glow-gold" id="mvp-name-val">Sadio Mané</h4>
+                  <span class="mvp-details-tag" id="mvp-sub-val">Sénégal (N°10)</span>
+                </div>
+              </div>
+              <div class="mvp-attributes-grid" id="mvp-stats-deck">
+                <!-- Dynamically loaded performance badges -->
+              </div>
+            </div>
+            
+            <div class="results-actions-card glass-card">
+              <h4>CONTRÔLEUR DE SESSION</h4>
+              <p>Re-lancez une simulation avec de nouvelles variables climatiques ou partagez les statistiques.</p>
+              
+              <div class="session-actions-deck">
+                <button class="btn-primary btn-magnetic" id="btn-re-simulate">
+                  <i data-lucide="rotate-ccw"></i>
+                  <span>RE-SIMULER LE MATCH</span>
+                </button>
+                <button class="btn-secondary btn-magnetic" id="btn-share-results">
+                  <i data-lucide="share-2"></i>
+                  <span>PARTAGER LES RÉSULTATS</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ABOUT PAGE -->
+    <section id="sec-about" class="spa-section">
+      <div class="section-container about-layout">
+        <h2 class="section-title">Technologie de Simulation IA</h2>
+        <p class="section-lead">Plongez dans les secrets technologiques et les équations statistiques animant notre simulateur.</p>
+        
+        <div class="about-timeline">
+          <!-- Card 1 -->
+          <div class="timeline-card glass-card float-offset-1">
+            <div class="timeline-num">01</div>
+            <h3>Moteur Tactique & Stamina</h3>
+            <p>
+              Notre moteur simule les phases de jeu à l'aide de chaînes de Markov ajustées en temps réel. L'endurance individuelle diminue selon les efforts (passes, tacles, sprints). Sous 40% de stamina, un malus stratégique de -20% s'applique sur les attributs de vitesse et de tirs.
+            </p>
+            <div class="tech-tag-deck">
+              <span>Chaîne de Markov</span>
+              <span>Individual Stamina</span>
+            </div>
+          </div>
+          
+          <!-- Card 2 -->
+          <div class="timeline-card glass-card float-offset-2">
+            <div class="timeline-num">02</div>
+            <h3>Expected Goals & Metrologie</h3>
+            <p>
+              La valeur xG (Expected Goals) est mesurée sur chaque tir selon la distance de tir, l'angle, la présence du bloc adverse et la météo (la pluie réduisant l'xG de 15%). Les passes complétées et tacles réussis alimentent en temps réel notre base analytique.
+            </p>
+            <div class="tech-tag-deck">
+              <span>Expected Goals (xG)</span>
+              <span>Advanced Analytics</span>
+            </div>
+          </div>
+          
+          <!-- Card 3 -->
+          <div class="timeline-card glass-card float-offset-3">
+            <div class="timeline-num">03</div>
+            <h3>Dispositifs & Canvas Replay</h3>
+            <p>
+              Le choix d'un schéma tactique (4-3-3, 4-4-2, 5-3-2 ou 3-4-3) influence l'amplitude des ondes de momentum et modifie les probabilités de tirs de l'adversaire. La base de données matchHistory mémorise les buts et occasions pour recréer une lecture cinématique vectorielle à la demande.
+            </p>
+            <div class="tech-tag-deck">
+              <span>Canvas Vectorials</span>
+              <span>Visualizer Replays</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Retractable Metrology Drawer Sidebar (Left Side of Simulation Page) -->
+  <div class="metrology-drawer-panel glass-card" id="metrology-drawer">
+    <button class="drawer-toggle-btn" id="btn-toggle-drawer" aria-label="Toggle Metrology Drawer">
+      <i data-lucide="activity" id="drawer-icon"></i>
+    </button>
+    <div class="drawer-content">
+      <div class="drawer-header">
+        <i data-lucide="bar-chart-3" class="text-gold-color"></i>
+        <h4 class="font-bold text-glow-gold">MÉTROLOGIE IA TEMPS RÉEL</h4>
+      </div>
+      
+      <!-- xG Gauge (Neon progress bars) -->
+      <div class="drawer-metric-section">
+        <span class="metric-section-title">EXPECTED GOALS (xG)</span>
+        <div class="xg-progress-deck">
+          <div class="progress-bar-labeled">
+            <div class="progress-lbl">🇸🇳 SÉNÉGAL : <span id="drawer-xg-home-val" class="text-green-color font-bold">0.00</span></div>
+            <div class="progress-track"><div class="progress-fill fill-green" id="drawer-xg-home-bar" style="width: 0%;"></div></div>
+          </div>
+          <div class="progress-bar-labeled">
+            <div class="progress-lbl">🇫🇷 FRANCE : <span id="drawer-xg-away-val" class="text-blue-color font-bold">0.00</span></div>
+            <div class="progress-track"><div class="progress-fill fill-blue" id="drawer-xg-away-bar" style="width: 0%;"></div></div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Passes completed counters -->
+      <div class="drawer-metric-section">
+        <span class="metric-section-title">PASSES RÉUSSIES</span>
+        <div class="numeric-counters-deck">
+          <div class="counter-lbl green-border">
+            <span class="cnt-num text-green-color" id="drawer-passes-home">0</span>
+            <span class="cnt-lbl">Sénégal</span>
+          </div>
+          <div class="counter-lbl blue-border">
+            <span class="cnt-num text-blue-color" id="drawer-passes-away">0</span>
+            <span class="cnt-lbl">France</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tackles Won counters -->
+      <div class="drawer-metric-section">
+        <span class="metric-section-title">TACLES GAGNÉS</span>
+        <div class="numeric-counters-deck">
+          <div class="counter-lbl green-border">
+            <span class="cnt-num text-green-color" id="drawer-tackles-home">0</span>
+            <span class="cnt-lbl">Sénégal</span>
+          </div>
+          <div class="counter-lbl blue-border">
+            <span class="cnt-num text-blue-color" id="drawer-tackles-away">0</span>
+            <span class="cnt-lbl">France</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Substitutions Modal Panel -->
+  <div class="tactical-modal-overlay" id="sub-modal-container" style="display:none;">
+    <div class="tactical-modal glass-card">
+      <div class="modal-header">
+        <i data-lucide="refresh-cw" class="text-gold-color"></i>
+        <h4 class="font-bold text-glow-gold">REMPLACEMENTS TACTIQUES (<span id="sub-modal-team-name">SÉNÉGAL</span>)</h4>
+        <button class="modal-close-btn" id="btn-close-sub-modal"><i data-lucide="x"></i></button>
+      </div>
+      <p class="modal-lead">Sélectionnez un remplaçant sur le banc pour remplacer <span id="sub-modal-target-player" class="font-bold">Joueur</span>.</p>
+      
+      <div class="sub-slots-grid" id="sub-bench-players-grid">
+        <!-- Render 5 substitutes here dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Scenarios Modal Overlay -->
+  <div class="tactical-modal-overlay" id="scenarios-modal-container" style="display:none;">
+    <div class="scenarios-modal glass-card">
+      <div class="modal-header">
+        <i data-lucide="trophy" class="text-gold-color"></i>
+        <h4 class="font-bold text-glow-gold">MODE DÉFIS : SCÉNARIOS HISTORIQUES</h4>
+        <button class="modal-close-btn" id="btn-close-scenarios-modal"><i data-lucide="x"></i></button>
+      </div>
+      <p class="modal-lead">Relevez le défi et tentez de renverser le cours de l'histoire.</p>
+      
+      <div class="scenarios-deck-grid" id="scenarios-cards-deck">
+        <!-- Renders scenario cards from scenarios.js dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Scenario Kickoff Intro Dialogue overlay -->
+  <div class="tactical-modal-overlay" id="scenario-dialog-modal" style="display:none;">
+    <div class="scenario-brief-card glass-card">
+      <div class="brief-title-bar">
+        <span class="brief-dot"></span>
+        <span class="brief-hdr-text">BRIEFING TACTIQUE DE MISSION</span>
+      </div>
+      <h3 class="brief-headline text-glow-gold" id="brief-scenario-title">NOM DU SCENARIO</h3>
+      
+      <div class="brief-content-box">
+        <p class="brief-description font-mono" id="brief-scenario-desc">Description en Geist Mono du briefing...</p>
+        
+        <div class="brief-stats-row">
+          <div class="brief-stat"><span class="b-lbl">CHRONO INITIAL</span><span class="b-num" id="brief-scenario-chrono">75:00</span></div>
+          <div class="brief-stat"><span class="b-lbl">SCORE ACTUEL</span><span class="b-num" id="brief-scenario-score">0 - 2</span></div>
+          <div class="brief-stat"><span class="b-lbl">CLIMATOLOGIE</span><span class="b-num" id="brief-scenario-weather">PLUIE BATTANTE</span></div>
+        </div>
+      </div>
+      
+      <button class="btn-primary btn-magnetic" id="btn-close-brief-modal">
+        <span>PRENDRE LES COMMANDES</span>
+        <i data-lucide="check-circle"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Scenario Success/Victory Celebrations screen overlay -->
+  <div class="tactical-modal-overlay" id="scenario-victory-overlay" style="display:none;">
+    <div class="victory-congratulations-card glass-card anti-grav-float">
+      <div class="award-halo"></div>
+      <i data-lucide="trophy" class="victory-trophy-icon"></i>
+      <h2 class="victory-title text-glow-gold">DÉFI RÉUSSI !</h2>
+      <h3 class="victory-subtitle">RENVERSEMENT LÉGENDAIRE</h3>
+      
+      <p class="victory-desc font-mono" id="victory-feedback-text">
+        Félicitations ! Vous avez repoussé les limites stratégiques et validé l'objectif de mission avec brio.
+      </p>
+      
+      <button class="btn-primary btn-magnetic" id="btn-close-victory-overlay">
+        <span>RETOUR AUX METRIQUES</span>
+        <i data-lucide="arrow-right-circle"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Notification Overlay -->
+  <div class="notification-toaster" id="toaster" role="alert" aria-live="polite">
+    <i data-lucide="info" class="toaster-icon"></i>
+    <span class="toaster-text" id="toaster-msg">Message de notification</span>
+  </div>
+
+  <!-- Standard footer -->
+  <footer class="app-global-footer">
+    <div class="footer-inner">
+      <span>COUPE DU MONDE HOLOGRAPHIQUE © 2026</span>
+      <div class="footer-links">
+        <span>SÉNÉGAL FOOTBALL ASSOCIATION</span>
+        <span>•</span>
+        <span>FÉDÉRATION FRANÇAISE DE FOOTBALL</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Link Modular Scripts -->
+  <script type="module" src="./js/ui.js"></script>
+</body>
+</html>
